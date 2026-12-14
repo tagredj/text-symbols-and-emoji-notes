@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Special Characters: When to Use Them and When They Break Things</title><meta name="description" content="A practical guide to text symbols, emoji and keyboard characters: where they help, where they corrupt files, and how to test."><meta name="robots" content="index,follow"><meta name="author" content="A. Turner"><style>body{font-family:Georgia,serif;max-width:720px;margin:48px auto;padding:0 22px;line-height:1.72;color:#222}h1{font-size:1.6rem;line-height:1.3;margin-bottom:.6rem}h2{font-size:1.05rem;margin-top:2rem;color:#333}.lede{color:#444}.foot{margin-top:2.6rem;color:#666;font-size:.9rem;border-top:1px solid #ddd;padding-top:1rem}a{color:#14508a}</style></head><body><h1>Special Characters: When to Use Them and When They Break Things</h1>
+<p class="lede">Special characters are fun until they aren't. The same arrow or star that looks great in a
+chat message can turn into a mojibake rectangle in a CSV export, an email subject line, or a legacy
+system that still thinks in Latin-1. These are my rules for using them without leaving a trail of
+broken encodings behind.</p>
+
+<h2>Know the three families</h2>
+<p>Symbols in text come from three places, and they behave differently. Unicode symbols (arrows, stars,
+bullets) are plain characters: they travel anywhere UTF-8 goes. Emoji are also Unicode, but many systems
+render them with their own graphics and some strip them entirely. Decorative letter styles — the ones
+that look like bold or gothic type — are not styles at all but substitutions from the Mathematical
+Alphanumeric Symbols block, and screen readers announce each one as gibberish like "mathematical bold
+small a".</p>
+
+<h2>Where they are safe</h2>
+<p>Chat apps, notes apps, modern web forms: any interface that declares UTF-8 and stores what you type.
+There, a <a href="https://www.cutetextsymbols.com">library of text symbols</a> is genuinely useful —
+picking a divider or a checkmark is faster than remembering code points. I still keep one personal
+rule: never put a symbol in anything that might later be parsed, sorted, or matched by name.</p>
+
+<h2>Where they break</h2>
+<p>File names, spreadsheet IDs, email subjects on old gateways, database fields that a legacy tool
+writes, and anything pasted through a system that re-encodes. The failure is not usually visible
+immediately; it shows up days later when a report sorts "★" before every digit. Emoji have a second
+failure mode: some systems count one emoji as several characters, so a length limit silently truncates.</p>
+
+<h2>The thirty-second test</h2>
+<p>Before using a decorated character anywhere that matters, I run it through the pipeline: paste it into
+the real destination, save, close, reopen, and copy it back out. If it survives the round trip byte for
+byte, it is safe there. If it doesn't, plain text it is. For keyboards themselves, an
+<a href="https://www.newemojikeyboard.com">emoji keyboard reference</a> makes the lookup part quick — the
+testing part has no shortcut.</p>
+
+<h2>A note on sounds and feedback</h2>
+<p>Decorative text also shows up in things like soundboards and chat bots, where a symbol is meant to
+trigger a command. If you build anything like that, a <a href="https://www.soundboardbox.com">soundboard
+setup</a> is a reminder that the trigger matching is usually literal: the symbol in the config must
+match the symbol in the message exactly, including any variation selector that is invisible in the
+input box.</p>
+
+<p class="foot">Written for my own notes. No affiliate links, no tracking pixels.</p>
+</body></html>
